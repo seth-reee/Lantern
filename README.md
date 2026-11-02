@@ -95,3 +95,51 @@ Published releases are verified on retries and never replaced.
 CI runs the scanner and UI tests, checks package metadata and ELF architecture,
 and runs the packaged executable offscreen. CI does not establish real ARM
 desktop, Wayland, hardware GPU, or live LAN behavior.
+
+## NixOS and Nix-based Omarchy forks
+
+The flake provides `lantern` and `default` packages for `x86_64-linux` and
+`aarch64-linux`, with pinned nixpkgs dependencies. From a checkout:
+
+```sh
+nix build .#lantern
+nix run .#lantern
+```
+
+For a declarative NixOS install, add this input to your system flake:
+
+```nix
+inputs.lantern.url = "github:seth-reee/Lantern";
+```
+
+Pass `inputs` using `specialArgs = { inherit inputs; };`, then add to a module:
+
+```nix
+{ inputs, pkgs, ... }: {
+  environment.systemPackages = [
+    inputs.lantern.packages.${pkgs.stdenv.hostPlatform.system}.lantern
+  ];
+}
+```
+
+For Home Manager, use the same package in `home.packages` and provide `inputs`
+through `extraSpecialArgs`. Update your system's flake lock to get new releases.
+
+The package adds `iputils` to the runtime search path while preserving an existing
+NixOS `ping` security wrapper. Normal NixOS ping permissions still apply.
+Install Portalview alongside Lantern to use **Add to Portalview**.
+Scanner tests use simulated ping responses; they do not establish real LAN discovery.
+
+CI builds both architectures on native runners. Download the matching
+`lantern-VERSION-nix-SYSTEM.nar.xz`, `.store-path`, and `SHA256SUMS-nix-SYSTEM`
+files from a release (replace VERSION and SYSTEM), then import and install:
+
+```sh
+sha256sum -c SHA256SUMS-nix-SYSTEM
+xz -dc lantern-VERSION-nix-SYSTEM.nar.xz | sudo nix-store --import
+nix profile install "$(cat lantern-VERSION-nix-SYSTEM.store-path)"
+```
+
+Nix must already be installed. Omit `sudo` for single-user Nix installations.
+The exports include the full runtime closure; a declarative flake installation
+is preferred on NixOS. Omarchy itself is optional.
