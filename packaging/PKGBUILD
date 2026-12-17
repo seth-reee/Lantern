@@ -1,5 +1,5 @@
 pkgname=lantern
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc='Qt Quick IP scanner for Omarchy with hostnames and common TCP ports'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ checkdepends=('dbus')
 options=('!debug')
 # SRCDEST can hold the pinned archive before the release is published.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('9f89e68f4c1fd6d4161c42bfaca2621460bc49b18236cd79892d9b7775c5d2f4')
+sha256sums=('c2e980458f0ea8335a58d27691b16952b22bf4b4d9d1d1a0e619ca93cec65cfb')
 
 build() {
   cmake -S "$srcdir/Lantern-$pkgver" -B "build-$pkgver" -G Ninja \
