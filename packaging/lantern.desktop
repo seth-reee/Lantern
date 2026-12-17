@@ -5,5 +5,5 @@ Comment=IP scanner with hostname resolution and common TCP ports
 Exec=lantern
 Icon=lantern
 Terminal=false
-Categories=Network;Utility;
+Categories=Network;Monitor;
 Keywords=IP;scanner;LAN;network;ping;

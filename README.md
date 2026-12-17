@@ -43,7 +43,7 @@ Reverse DNS is attempted for live hosts with a two-second deadline. A blank name
 
 Enable **Hide dead IPs** to hide hosts with **No reply** status while retaining them in scan totals and CSV exports. Filter by IP/name/MAC/port/status, click column headings to sort, right-click to copy a host, or double-click to copy its IP. Right-click a host and choose **Add to Portalview** to open its RDP connection editor with the IP and hostname filled in. Enter the username and save in Portalview. An existing connection to that IP on port 3389 opens for editing instead of creating a duplicate. This requires an updated Portalview with `--add-host` support on your PATH; no connection file is edited by Lantern.
 
-Ctrl+F focuses search; Escape stops a running scan. CSV export includes **all** rows, including cancelled/error rows, regardless of view filters, with proper quoting and atomic writes.
+Ctrl+F focuses search; Escape closes open dialogs or stops a running scan; Ctrl+Q quits. CSV export includes **all** rows, including cancelled/error rows, regardless of view filters, with formula-injection neutralization, RFC-4180 quoting, and strict atomic writes.
 
 ## Build
 
@@ -67,8 +67,8 @@ To build the Arch package from a published release, run `makepkg -s` in
 `packaging/`. The recipe downloads and verifies the pinned source archive.
 
 Theme colors load from `$XDG_STATE_HOME/omarchy/current/theme/colors.toml`
-(default `~/.local/state`) and refresh within two seconds. A fallback palette
-supports other desktops.
+(default `~/.local/state`) and reload live via filesystem watching. A fallback
+palette supports other desktops.
 
 Tests cover range validation, scan lifecycle, cancellation, filtering, CSV export,
 error handling, and populated Qt Quick results. A loopback TCP integration test is

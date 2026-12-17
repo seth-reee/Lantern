@@ -25,7 +25,6 @@ stdenv.mkDerivation {
   preCheck = ''
     export HOME="$TMPDIR/home"
     mkdir -p "$HOME"
-    export TMPDIR=/tmp
     export QT_QPA_PLATFORM=offscreen
     export QT_QPA_PLATFORMTHEME=
     export QT_QUICK_CONTROLS_STYLE=Basic

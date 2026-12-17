@@ -5,9 +5,12 @@ pkgdesc='Qt Quick IP scanner for Omarchy with hostnames and common TCP ports'
 arch=('x86_64' 'aarch64')
 url='https://github.com/seth-reee/Lantern'
 license=('MIT')
-depends=('dbus' 'qt6-base' 'qt6-declarative' 'iputils' 'gcc-libs' 'glibc')
-optdepends=('qt6-wayland: native Wayland support' 'omarchy: live desktop theme integration')
+depends=('qt6-base' 'qt6-declarative' 'iputils' 'gcc-libs' 'glibc')
+optdepends=('qt6-wayland: native Wayland support'
+            'omarchy: live desktop theme integration'
+            'portalview: open RDP connection editor from context menu')
 makedepends=('cmake' 'ninja' 'gcc')
+checkdepends=('dbus')
 options=('!debug')
 # SRCDEST can hold the pinned archive before the release is published.
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
@@ -16,7 +19,7 @@ sha256sums=('9f89e68f4c1fd6d4161c42bfaca2621460bc49b18236cd79892d9b7775c5d2f4')
 build() {
   cmake -S "$srcdir/Lantern-$pkgver" -B "build-$pkgver" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DBUILD_TESTING=ON
-  cmake --build "build-$pkgver" --parallel 2
+  cmake --build "build-$pkgver" --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}"
 }
 
 check() {

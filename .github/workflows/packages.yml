@@ -154,9 +154,16 @@ jobs:
       - name: Push tested release commit and tag
         if: github.ref == 'refs/heads/master'
         env:
+          BASE_COMMIT: ${{ github.sha }}
           RELEASE_COMMIT: ${{ needs.prepare.outputs.commit }}
           RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
+          git fetch origin master
+          remote_head=$(git rev-parse origin/master)
+          if [[ "$remote_head" != "$BASE_COMMIT" && "$remote_head" != "$RELEASE_COMMIT" ]]; then
+            echo "origin/master moved to $remote_head while building $BASE_COMMIT; skipping stale release push." >&2
+            exit 1
+          fi
           git fetch release-commit/release.bundle HEAD
           if git rev-parse --verify "refs/tags/v$RELEASE_VERSION" >/dev/null 2>&1; then
             test "$(git rev-parse "v$RELEASE_VERSION")" = "$RELEASE_COMMIT"
